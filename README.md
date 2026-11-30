@@ -1,36 +1,14 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jackson Porter EPK
 
-## Getting Started
+Run `npm install` and `npm run dev`, then open [the local site](http://localhost:3000). Use `npm run lint` and `npm run build` to check changes before deploying.
 
-First, run the development server:
+## Update the press kit
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Biography, recordings, testimonials, upcoming dates, and booking details** are in `app/content.ts`. Add a YouTube `/embed/…` or Vimeo `player.vimeo.com/video/…` URL to each recording. The first entry also appears on Home. Set `audioTrack.src` to show the optional audio player. Upcoming Performances appears when its list has an entry.
+- **Booking** uses the visitor’s email app. Fill in `booking.email` to address the draft to your professional inbox. Replace the Instagram and YouTube links with your profile URLs.
+- **Portrait and hero images** are configured in `app/about/page.tsx` and `app/page.tsx`. Add a portrait to `public/assets/` and replace the Placehold URL with its `/assets/…` path. The current hero uses `public/banner.jpg`.
+- **Repertoire** is grouped by period in `app/performances/page.tsx`.
+- **Compositions** are listed in `app/content.ts`. Each entry can include a recording link (`recordingUrl`) and a score link (`scoreUrl`).
+- **Press downloads** are listed in `app/press-kit/page.tsx`. Replace the PDFs in `public/assets/` when you update the press copy. If you add a collection of press photos, update the photo link and file description together.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The supplied PDF originals are preserved under `.private/`. Keep anything intended for private use outside `public/`.
