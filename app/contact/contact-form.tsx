@@ -20,7 +20,7 @@ export function ContactForm({ email }: { email: string }) {
   }
 
   return (
-    <form className="contact-form" onSubmit={openDraft} aria-describedby="contact-form-note">
+    <form className="contact-form" action={`mailto:${email}`} method="post" encType="text/plain" onSubmit={openDraft} aria-describedby="contact-form-note">
       <div className="form-pair">
         <label>Name <input name="name" autoComplete="name" required /></label>
         <label>Email <input type="email" name="email" autoComplete="email" required /></label>
